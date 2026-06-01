@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #1a6b3c;
+  --primary-light: #2d9b5a;
+  --primary-dark: #0f4526;
+  --accent: #f0a500;
+  --accent-light: #ffd166;
+  --bg-main: #f8fdf9;
+  --bg-card: #ffffff;
+  --bg-header: linear-gradient(135deg, #1a6b3c 0%, #2d9b5a 50%, #1a6b3c 100%);
+  --text-dark: #1a2e1f;
+  --text-medium: #3d5a45;
+  --text-light: #6b8f73;
+  --border: #c8e6d0;
+  --border-light: #e8f5eb;
+  --row-even: #f0faf3;
+  --row-odd: #ffffff;
+  --shadow: 0 4px 20px rgba(26, 107, 60, 0.12);
+  --shadow-hover: 0 8px 32px rgba(26, 107, 60, 0.2);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  direction: rtl;
+  min-height: 100vh;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif;
+  direction: rtl;
+}
+
+input[type="number"] {
+  direction: ltr;
+  text-align: center;
+}
+
+input.size-input {
+  direction: ltr;
+  text-align: center;
+  font-family: "Courier New", monospace;
+}
+
+.bill-header-gradient {
+  background: var(--bg-header);
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 15mm;
+  }
+
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+
+  .bill-container {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .bill-table th {
+    background: #1a6b3c !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .row-even {
+    background: #f0faf3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bill-header-gradient {
+    background: #1a6b3c !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .action-buttons-row {
+    display: none !important;
+  }
+  .add-row-btn {
+    display: none !important;
+  }
+  .delete-row-btn {
+    display: none !important;
+  }
+  .nav-bar {
+    display: none !important;
+  }
+  .top-controls {
+    display: none !important;
+  }
+
+  .page-wrapper {
+    padding: 0 !important;
+    background: white !important;
+  }
+}
+.print-only {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
 }
