@@ -132,11 +132,88 @@ input.size-input {
 }
 
 @media print {
-  .no-print {
+  /* Hide everything except the bill */
+  .no-print,
+  .action-buttons-row,
+  .nav-bar,
+  .add-row-btn,
+  .delete-row-btn {
     display: none !important;
   }
 
+  /* Show print-only elements */
   .print-only {
     display: block !important;
+  }
+
+  body {
+    background: white !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-wrapper {
+    background: white !important;
+    padding: 0 !important;
+    min-height: unset !important;
+  }
+
+  .bill-container {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* Remove colorful header gradient for print */
+  .bill-header-gradient {
+    background: white !important;
+    color: black !important;
+    border-bottom: 2px solid #000 !important;
+  }
+
+  .bill-header-gradient h1 {
+    color: #000 !important;
+    text-shadow: none !important;
+    font-size: 1.6rem !important;
+  }
+
+  .bill-header-gradient p,
+  .bill-header-gradient label,
+  .bill-header-gradient div {
+    color: #333 !important;
+  }
+
+  /* Bill info grid in header */
+  .bill-header-gradient > div:last-child {
+    background: #f5f5f5 !important;
+    border: 1px solid #ccc !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Table styles for print */
+  .bill-table thead tr th {
+    background: #1a6b3c !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Summary box */
+  .bill-container [style*="linear-gradient"] {
+    background: #f9f9f9 !important;
+  }
+
+  /* Grand total bar - keep green for print */
+  [style*="var(--primary)"][style*="border-radius: 10px"] {
+    background: #1a6b3c !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
   }
 }

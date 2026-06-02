@@ -4,6 +4,10 @@ export async function generatePDF(billRef) {
   const jsPDF = (await import("jspdf")).default;
 
   const element = billRef.current;
+
+  // Add pdf-mode class to ensure full colors render
+  element.classList.add("pdf-mode");
+
   const canvas = await html2canvas(element, {
     scale: 2,
     useCORS: true,
@@ -11,7 +15,35 @@ export async function generatePDF(billRef) {
     logging: false,
     width: element.scrollWidth,
     height: element.scrollHeight,
+    onclone: (clonedDoc) => {
+      // In the cloned document, hide no-print elements
+      clonedDoc.querySelectorAll(".no-print").forEach((el) => {
+        el.style.display = "none";
+      });
+      // Show print-only elements
+      clonedDoc.querySelectorAll(".print-only").forEach((el) => {
+        el.style.display = "block";
+      });
+      // Remove action buttons row
+      clonedDoc.querySelectorAll(".action-buttons-row").forEach((el) => {
+        el.style.display = "none";
+      });
+      // Remove add-row button
+      clonedDoc.querySelectorAll(".add-row-btn").forEach((el) => {
+        el.style.display = "none";
+      });
+      // Remove delete buttons
+      clonedDoc.querySelectorAll(".delete-row-btn").forEach((el) => {
+        el.style.display = "none";
+      });
+      // Remove nav bar
+      clonedDoc.querySelectorAll(".nav-bar").forEach((el) => {
+        el.style.display = "none";
+      });
+    },
   });
+
+  element.classList.remove("pdf-mode");
 
   const imgData = canvas.toDataURL("image/png");
   const pdf = new jsPDF({
